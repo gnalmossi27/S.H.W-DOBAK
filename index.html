@@ -1,105 +1,100 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S.H.W OX 퀴즈</title>
+<title>S.H.W OX QUIZ</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f1f4f9;
+    background: #eef2f8;
     color: #263449;
 }
 
 header {
-    background: #263f70;
+    background: #243b63;
     color: white;
+    padding: 25px 15px;
     text-align: center;
-    padding: 25px;
 }
 
 header h1 {
     margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #dce7fa;
 }
 
 .container {
-    max-width: 700px;
+    max-width: 750px;
     margin: 25px auto;
-    padding: 20px;
+    padding: 15px;
 }
 
 .card {
     background: white;
-    padding: 25px;
+    padding: 22px;
+    margin-bottom: 18px;
     border-radius: 15px;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 12px #00000012;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
 }
 
 .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    text-align: center;
+    display: flex;
+    gap: 12px;
 }
 
 .stat {
-    background: #edf2fa;
-    padding: 15px 5px;
-    border-radius: 10px;
+    flex: 1;
+    background: #f1f5fc;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
 }
 
 .stat strong {
     display: block;
-    font-size: 22px;
+    font-size: 23px;
+    color: #315da8;
     margin-top: 8px;
 }
 
-#question {
+.question {
     font-size: 23px;
     font-weight: bold;
+    line-height: 1.6;
     text-align: center;
-    min-height: 90px;
+    min-height: 100px;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 }
 
 .buttons {
     display: flex;
-    gap: 15px;
-    margin-top: 20px;
+    gap: 12px;
+    margin-top: 15px;
 }
 
 button {
     border: none;
     border-radius: 10px;
-    padding: 14px;
+    padding: 13px 18px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-}
-
-.answer-btn {
-    flex: 1;
-    color: white;
-    font-size: 28px;
-    padding: 25px;
-}
-
-.o-btn {
-    background: #3478db;
-}
-
-.x-btn {
-    background: #e05252;
 }
 
 button:disabled {
@@ -107,78 +102,81 @@ button:disabled {
     cursor: not-allowed;
 }
 
-.main-btn {
-    width: 100%;
-    background: #263f70;
+.ox {
+    flex: 1;
+    font-size: 25px;
     color: white;
+    padding: 20px;
+}
+
+.o { background: #3978d5; }
+.x { background: #e45b5b; }
+
+.main-btn {
+    background: #315da8;
+    color: white;
+    width: 100%;
     margin-top: 12px;
 }
 
-.secondary-btn {
-    background: #e7edf6;
+.secondary {
+    background: #e8edf5;
     color: #263449;
 }
 
-.hidden {
-    display: none !important;
-}
-
-#result {
-    text-align: center;
-    font-size: 17px;
-    line-height: 1.7;
-    margin-top: 20px;
-    white-space: pre-line;
-}
-
-input, select, textarea {
+input, textarea {
     width: 100%;
     padding: 12px;
-    margin: 8px 0 15px;
-    border: 1px solid #ccd4e0;
+    border: 1px solid #ccd5e2;
     border-radius: 8px;
+    margin: 7px 0 12px;
     font-size: 15px;
 }
 
 textarea {
-    min-height: 80px;
+    min-height: 75px;
     resize: vertical;
 }
 
-.problem-item {
-    border: 1px solid #dce2ec;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 12px;
+.result {
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    min-height: 30px;
+    margin-top: 15px;
 }
 
-.problem-item button {
-    margin: 5px 5px 0 0;
+.admin-question {
+    border: 1px solid #e0e5ed;
+    padding: 12px;
+    border-radius: 9px;
+    margin-top: 10px;
 }
 
-.small {
-    color: #6c7789;
+.small-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.small-buttons button {
+    flex: 1;
     font-size: 13px;
+    padding: 9px;
+}
+
+.hidden { display: none; }
+
+.notice {
+    color: #68778c;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 footer {
     text-align: center;
-    color: #7b8493;
     padding: 25px;
-}
-
-@media(max-width: 500px) {
-    .container {
-        padding: 12px;
-    }
-
-    .card {
-        padding: 18px;
-    }
-
-    .stat strong {
-        font-size: 18px;
-    }
+    color: #8190a5;
 }
 </style>
 </head>
@@ -186,152 +184,106 @@ footer {
 <body>
 
 <header>
-    <h1>S.H.W OX 퀴즈</h1>
-    <p>OX 퀴즈에 도전해 보세요!</p>
+    <h1>S.H.W OX QUIZ</h1>
+    <p>상식을 시험하고 기록을 쌓아 보세요!</p>
 </header>
 
 <div class="container">
 
-    <!-- 게임 통계 -->
     <div class="card">
+        <h2>내 게임 기록</h2>
         <div class="stats">
             <div class="stat">
-                게임머니
+                보유 게임머니
                 <strong id="money">1,000G</strong>
             </div>
             <div class="stat">
-                정답
-                <strong id="correct">0</strong>
+                총 문제 수
+                <strong id="total">0</strong>
             </div>
             <div class="stat">
-                정답률
-                <strong id="accuracy">0%</strong>
+                정답 수
+                <strong id="correct">0</strong>
             </div>
         </div>
     </div>
 
-    <!-- 게임 화면 -->
     <div class="card">
-        <p style="text-align:center;color:#6c7789;">
-            QUESTION
-        </p>
+        <h2>OX 퀴즈</h2>
 
-        <div id="question">
-            게임을 시작하세요!
+        <div id="question" class="question">
+            문제를 불러오는 중입니다.
         </div>
 
         <div class="buttons">
-            <button class="answer-btn o-btn"
-                id="oBtn" onclick="answer(true)" disabled>
-                O
-            </button>
-
-            <button class="answer-btn x-btn"
-                id="xBtn" onclick="answer(false)" disabled>
-                X
-            </button>
+            <button class="ox o" onclick="answer(true)" id="oBtn" disabled>O</button>
+            <button class="ox x" onclick="answer(false)" id="xBtn" disabled>X</button>
         </div>
 
-        <div id="result">
-            시작 버튼을 눌러 퀴즈를 시작하세요.
-        </div>
+        <div id="result" class="result"></div>
 
-        <button class="main-btn" id="startBtn"
-            onclick="startGame()">
-            게임 시작
+        <button class="main-btn" onclick="nextQuestion()" id="nextBtn" disabled>
+            문제 시작
         </button>
 
-        <button class="main-btn hidden" id="nextBtn"
-            onclick="nextQuestion()">
-            다음 문제
-        </button>
-    </div>
-
-    <!-- 관리자 -->
-    <div class="card">
-        <h3>관리자 메뉴</h3>
-        <p class="small">
-            관리자 로그인 후 문제를 추가하거나 수정할 수 있습니다.
+        <p class="notice">
+            정답을 맞히면 200G를 획득합니다.
+            오답이어도 게임머니는 차감되지 않습니다.
         </p>
-
-        <button class="main-btn secondary-btn"
-            onclick="showAdmin()">
-            관리자 메뉴 열기
-        </button>
     </div>
 
-    <!-- 관리자 로그인 -->
-    <div class="card hidden" id="adminLogin">
-        <h3 id="loginTitle">관리자 비밀번호</h3>
+    <div class="card">
+        <h2>관리자 로그인</h2>
 
-        <input type="password" id="adminPassword"
-            placeholder="비밀번호 입력">
+        <div id="loginArea">
+            <input id="adminEmail" type="email" placeholder="관리자 이메일">
+            <input id="adminPassword" type="password" placeholder="비밀번호">
 
-        <button class="main-btn" onclick="loginAdmin()">
-            확인
-        </button>
+            <button class="main-btn" onclick="adminLogin()">
+                관리자 로그인
+            </button>
+        </div>
 
-        <button class="main-btn secondary-btn"
-            onclick="closeAdmin()">
-            닫기
-        </button>
+        <div id="adminArea" class="hidden">
+            <h3>문제 등록</h3>
+
+            <textarea id="newQuestion" placeholder="문제를 입력하세요"></textarea>
+
+            <label>
+                정답 선택
+            </label>
+
+            <select id="newAnswer">
+                <option value="true">O</option>
+                <option value="false">X</option>
+            </select>
+
+            <input id="newExplanation" placeholder="해설 입력 (선택사항)">
+
+            <button class="main-btn" onclick="saveQuestion()">
+                문제 등록
+            </button>
+
+            <hr>
+
+            <h3>등록된 문제 관리</h3>
+            <div id="adminQuestionList">
+                등록된 문제가 없습니다.
+            </div>
+
+            <button class="main-btn secondary" onclick="adminLogout()">
+                관리자 로그아웃
+            </button>
+        </div>
     </div>
 
-    <!-- 관리자 페이지 -->
-    <div class="card hidden" id="adminPanel">
-
-        <h2>문제 관리</h2>
-
-        <h3>문제 추가 / 수정</h3>
-
-        <input type="hidden" id="editIndex" value="-1">
-
-        <label>문제 내용</label>
-        <textarea id="newQuestion"
-            placeholder="문제를 입력하세요."></textarea>
-
-        <label>정답</label>
-        <select id="newAnswer">
-            <option value="true">O</option>
-            <option value="false">X</option>
-        </select>
-
-        <label>해설</label>
-        <textarea id="newExplanation"
-            placeholder="정답 해설을 입력하세요."></textarea>
-
-        <button class="main-btn" onclick="saveQuestion()">
-            문제 저장
-        </button>
-
-        <button class="main-btn secondary-btn"
-            onclick="resetForm()">
-            입력 초기화
-        </button>
-
-        <hr style="margin:25px 0;border:0;border-top:1px solid #ddd;">
-
-        <h3>등록된 문제 목록</h3>
-        <div id="problemList"></div>
-
-        <hr style="margin:25px 0;border:0;border-top:1px solid #ddd;">
-
-        <h3>관리자 비밀번호 변경</h3>
-
-        <input type="password" id="oldPassword"
-            placeholder="현재 비밀번호">
-
-        <input type="password" id="newPassword"
-            placeholder="새 비밀번호">
-
-        <button class="main-btn" onclick="changePassword()">
-            비밀번호 변경
-        </button>
-
-        <button class="main-btn secondary-btn"
-            onclick="logoutAdmin()">
-            관리자 로그아웃
-        </button>
+    <div class="card">
+        <h3>이용 안내</h3>
+        <p class="notice">
+            이 웹사이트의 문제는 관리자가 등록합니다.
+            정답을 맞히면 게임머니가 지급되며,
+            게임머니를 걸거나 잃는 방식은 사용하지 않습니다.
+        </p>
     </div>
 
 </div>
@@ -341,370 +293,365 @@ footer {
 </footer>
 
 <script>
+// Firebase 설정
+const firebaseConfig = {
+    apiKey: "AIzaSyAU4LUnpMBm3BVLmbaurnLv78KgJPu3NWw",
+    authDomain: "shw-dobak.firebaseapp.com",
+    projectId: "shw-dobak",
+    storageBucket: "shw-dobak.firebasestorage.app",
+    messagingSenderId: "595982448293",
+    appId: "1:595982448293:web:d22b0f7ead271b4e077f4c",
+    measurementId: "G-XFZB5SHL8S"
+};
 
-// ============================
-// 기본 데이터
-// ============================
+// 관리자 이메일
+const ADMIN_EMAIL = "관리자이메일을입력하세요";
 
-let questions = JSON.parse(
-    localStorage.getItem("shw_questions")
-) || [
-    {
-        q: "S.H.W OX 퀴즈에 오신 것을 환영합니다.",
-        a: true,
-        e: "기본 안내 문제입니다. 관리자 메뉴에서 문제를 추가하세요."
-    }
-];
+firebase.initializeApp(firebaseConfig);
 
-let money = Number(
-    localStorage.getItem("shw_money") ?? 1000
-);
+const auth = firebase.auth();
+const db = firebase.firestore();
 
-let total = Number(
-    localStorage.getItem("shw_total") ?? 0
-);
-
-let correct = Number(
-    localStorage.getItem("shw_correct") ?? 0
-);
-
-let adminPassword = localStorage.getItem("shw_admin_password");
-
-let current = null;
+let currentUser = null;
+let isAdmin = false;
+let questions = [];
+let currentQuestion = null;
 let answered = false;
-let usedQuestions = [];
+let editingId = null;
 
-// ============================
-// 데이터 저장
-// ============================
-
-function saveGame() {
-    localStorage.setItem("shw_questions",
-        JSON.stringify(questions));
-
-    localStorage.setItem("shw_money", money);
-    localStorage.setItem("shw_total", total);
-    localStorage.setItem("shw_correct", correct);
-    updateStats();
+// 화면 표시
+function showMessage(message) {
+    document.getElementById("result").textContent = message;
 }
 
-function updateStats() {
-    document.getElementById("money").textContent =
-        money.toLocaleString() + "G";
+// 사용자 기록 생성 및 불러오기
+async function ensureProfile(user) {
+    const ref = db.collection("users").doc(user.uid);
+    const snap = await ref.get();
 
-    document.getElementById("correct").textContent =
-        correct;
+    if (!snap.exists) {
+        await ref.set({
+            money: 1000,
+            total: 0,
+            correct: 0
+        });
+    }
 
-    let accuracy = total === 0
-        ? 0
-        : Math.round(correct / total * 100);
-
-    document.getElementById("accuracy").textContent =
-        accuracy + "%";
+    loadProfile();
 }
 
-// ============================
-// 게임 진행
-// ============================
+// 개인 기록 불러오기
+function loadProfile() {
+    if (!currentUser) return;
 
-function startGame() {
-    if (questions.length === 0) {
-        alert("등록된 문제가 없습니다.");
+    db.collection("users").doc(currentUser.uid)
+      .onSnapshot(doc => {
+        if (!doc.exists) return;
+
+        const data = doc.data();
+
+        document.getElementById("money").textContent =
+            (data.money ?? 1000).toLocaleString() + "G";
+
+        document.getElementById("total").textContent =
+            data.total ?? 0;
+
+        document.getElementById("correct").textContent =
+            data.correct ?? 0;
+    });
+}
+
+// 로그인 상태 확인
+auth.onAuthStateChanged(async user => {
+    if (!user) {
+        auth.signInAnonymously().catch(error => {
+            console.error(error);
+            showMessage("로그인 오류: " + error.message);
+        });
         return;
     }
 
-    usedQuestions = [];
+    currentUser = user;
+    isAdmin = !user.isAnonymous &&
+              user.email === ADMIN_EMAIL;
 
-    document.getElementById("startBtn")
-        .classList.add("hidden");
+    document.getElementById("adminArea")
+        .classList.toggle("hidden", !isAdmin);
 
-    nextQuestion();
-}
+    document.getElementById("loginArea")
+        .classList.toggle("hidden", isAdmin);
 
-function nextQuestion() {
-    if (questions.length === 0) return;
+    try {
+        await ensureProfile(user);
+    } catch (error) {
+        console.error(error);
+        showMessage("사용자 기록 오류: " + error.message);
+    }
+});
 
-    // 모든 문제를 풀면 다시 섞어서 출제
-    if (usedQuestions.length >= questions.length) {
-        usedQuestions = [];
+// 문제 실시간 불러오기
+db.collection("questions").onSnapshot(snapshot => {
+    questions = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+    }));
+
+    document.getElementById("nextBtn").disabled =
+        questions.length === 0;
+
+    if (questions.length === 0) {
+        document.getElementById("question").textContent =
+            "아직 등록된 문제가 없습니다.";
     }
 
-    let available = questions
-        .map((q, i) => i)
-        .filter(i => !usedQuestions.includes(i));
+    if (isAdmin) renderAdminQuestions();
+}, error => {
+    console.error(error);
+    document.getElementById("question").textContent =
+        "문제를 불러오지 못했습니다. Firebase 설정을 확인하세요.";
+});
 
-    let randomIndex = available[
-        Math.floor(Math.random() * available.length)
-    ];
+// 다음 문제
+function nextQuestion() {
+    if (questions.length === 0) {
+        showMessage("등록된 문제가 없습니다.");
+        return;
+    }
 
-    usedQuestions.push(randomIndex);
+    const available = questions.filter(q =>
+        q.question && typeof q.answer === "boolean"
+    );
 
-    current = questions[randomIndex];
+    if (available.length === 0) {
+        showMessage("사용할 수 있는 문제가 없습니다.");
+        return;
+    }
+
+    currentQuestion =
+        available[Math.floor(Math.random() * available.length)];
+
     answered = false;
 
     document.getElementById("question").textContent =
-        current.q;
+        currentQuestion.question;
 
     document.getElementById("result").textContent = "";
 
     document.getElementById("oBtn").disabled = false;
     document.getElementById("xBtn").disabled = false;
-
-    document.getElementById("nextBtn")
-        .classList.add("hidden");
+    document.getElementById("nextBtn").textContent = "다음 문제";
 }
 
-function answer(choice) {
-    if (answered || !current) return;
+// 정답 선택
+async function answer(choice) {
+    if (answered || !currentQuestion || !currentUser) return;
 
     answered = true;
-    total++;
 
     document.getElementById("oBtn").disabled = true;
     document.getElementById("xBtn").disabled = true;
 
-    if (choice === current.a) {
-        correct++;
-        money += 200;
+    const isCorrect = choice === currentQuestion.answer;
+    const reward = isCorrect ? 200 : 0;
 
-        document.getElementById("result").textContent =
-            "🎉 정답! 보상 +200G\n" + current.e;
+    try {
+        const userRef = db.collection("users").doc(currentUser.uid);
 
-    } else {
-        document.getElementById("result").textContent =
-            "❌ 오답! 보상 0G\n정답은 " +
-            (current.a ? "O" : "X") +
-            "입니다.\n" + current.e;
+        await db.runTransaction(async transaction => {
+            const doc = await transaction.get(userRef);
+
+            if (!doc.exists) {
+                throw new Error("사용자 기록을 찾을 수 없습니다.");
+            }
+
+            const data = doc.data();
+
+            transaction.update(userRef, {
+                money: (data.money ?? 1000) + reward,
+                total: (data.total ?? 0) + 1,
+                correct: (data.correct ?? 0) + (isCorrect ? 1 : 0)
+            });
+        });
+
+        if (isCorrect) {
+            showMessage("정답입니다! +200G");
+        } else {
+            showMessage("오답입니다. 정답은 " +
+                (currentQuestion.answer ? "O" : "X") + "입니다.");
+        }
+
+        if (currentQuestion.explanation) {
+            document.getElementById("result").textContent +=
+                " 해설: " + currentQuestion.explanation;
+        }
+
+    } catch (error) {
+        console.error(error);
+        showMessage("기록 저장 오류: " + error.message);
     }
-
-    document.getElementById("nextBtn")
-        .classList.remove("hidden");
-
-    saveGame();
 }
 
-// ============================
-// 관리자 기능
-// ============================
+// 관리자 로그인
+async function adminLogin() {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
 
-function showAdmin() {
-    document.getElementById("adminLogin")
-        .classList.remove("hidden");
-
-    document.getElementById("adminPassword").value = "";
-
-    if (!adminPassword) {
-        document.getElementById("loginTitle").textContent =
-            "관리자 비밀번호 최초 설정";
-
-    } else {
-        document.getElementById("loginTitle").textContent =
-            "관리자 로그인";
-    }
-}
-
-function closeAdmin() {
-    document.getElementById("adminLogin")
-        .classList.add("hidden");
-}
-
-function loginAdmin() {
-    let input = document.getElementById("adminPassword").value;
-
-    if (!input) {
-        alert("비밀번호를 입력하세요.");
+    if (!email || !password) {
+        alert("이메일과 비밀번호를 입력하세요.");
         return;
     }
 
-    if (!adminPassword) {
-        adminPassword = input;
-
-        localStorage.setItem(
-            "shw_admin_password",
-            adminPassword
-        );
-
-        alert("관리자 비밀번호가 설정되었습니다.");
-
-    } else if (input !== adminPassword) {
-        alert("비밀번호가 틀렸습니다.");
+    if (email !== ADMIN_EMAIL) {
+        alert("관리자 이메일이 아닙니다.");
         return;
     }
 
-    closeAdmin();
-
-    document.getElementById("adminPanel")
-        .classList.remove("hidden");
-
-    renderProblems();
+    try {
+        await auth.signInWithEmailAndPassword(email, password);
+        alert("관리자 로그인 성공!");
+    } catch (error) {
+        alert("로그인 실패: " + error.message);
+    }
 }
 
-// ============================
-// 문제 추가 및 수정
-// ============================
+// 관리자 로그아웃
+async function adminLogout() {
+    try {
+        await auth.signOut();
+        await auth.signInAnonymously();
+    } catch (error) {
+        alert("로그아웃 오류: " + error.message);
+    }
+}
 
-function saveQuestion() {
-    let q = document.getElementById("newQuestion")
-        .value.trim();
-
-    let a = document.getElementById("newAnswer")
-        .value === "true";
-
-    let e = document.getElementById("newExplanation")
-        .value.trim();
-
-    let editIndex = Number(
-        document.getElementById("editIndex").value
-    );
-
-    if (!q) {
-        alert("문제 내용을 입력하세요.");
+// 문제 등록 및 수정
+async function saveQuestion() {
+    if (!isAdmin) {
+        alert("관리자만 사용할 수 있습니다.");
         return;
     }
 
-    let newItem = {
-        q: q,
-        a: a,
-        e: e || "해설이 없습니다."
+    const question =
+        document.getElementById("newQuestion").value.trim();
+
+    const answer =
+        document.getElementById("newAnswer").value === "true";
+
+    const explanation =
+        document.getElementById("newExplanation").value.trim();
+
+    if (!question) {
+        alert("문제를 입력하세요.");
+        return;
+    }
+
+    const data = {
+        question,
+        answer,
+        explanation,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
 
-    if (editIndex === -1) {
-        questions.push(newItem);
-        alert("문제가 추가되었습니다.");
+    try {
+        if (editingId) {
+            await db.collection("questions").doc(editingId).update(data);
+            editingId = null;
+        } else {
+            data.createdAt =
+                firebase.firestore.FieldValue.serverTimestamp();
 
-    } else {
-        questions[editIndex] = newItem;
-        alert("문제가 수정되었습니다.");
+            await db.collection("questions").add(data);
+        }
+
+        document.getElementById("newQuestion").value = "";
+        document.getElementById("newExplanation").value = "";
+
+        alert("문제가 저장되었습니다.");
+    } catch (error) {
+        console.error(error);
+        alert("저장 실패: " + error.message);
     }
-
-    saveGame();
-    resetForm();
-    renderProblems();
 }
 
-function resetForm() {
-    document.getElementById("editIndex").value = -1;
-    document.getElementById("newQuestion").value = "";
-    document.getElementById("newAnswer").value = "true";
-    document.getElementById("newExplanation").value = "";
-}
+// 관리자 문제 목록
+function renderAdminQuestions() {
+    const list = document.getElementById("adminQuestionList");
 
-function editQuestion(index) {
-    let q = questions[index];
-
-    document.getElementById("editIndex").value = index;
-    document.getElementById("newQuestion").value = q.q;
-    document.getElementById("newAnswer").value =
-        String(q.a);
-
-    document.getElementById("newExplanation").value = q.e;
-
-    window.scrollTo({
-        top: document.getElementById("adminPanel").offsetTop,
-        behavior: "smooth"
-    });
-}
-
-function deleteQuestion(index) {
-    if (!confirm("이 문제를 삭제하시겠습니까?")) return;
-
-    questions.splice(index, 1);
-
-    usedQuestions = [];
-
-    saveGame();
-    renderProblems();
-}
-
-// ============================
-// 문제 목록 표시
-// ============================
-
-function renderProblems() {
-    let list = document.getElementById("problemList");
-
-    list.innerHTML = "";
+    if (!isAdmin) return;
 
     if (questions.length === 0) {
         list.textContent = "등록된 문제가 없습니다.";
         return;
     }
 
-    questions.forEach((q, i) => {
-        let item = document.createElement("div");
-        item.className = "problem-item";
+    list.innerHTML = "";
 
-        let title = document.createElement("strong");
-        title.textContent = (i + 1) + ". " + q.q;
+    questions.forEach(q => {
+        const item = document.createElement("div");
+        item.className = "admin-question";
 
-        let answerText = document.createElement("p");
+        const title = document.createElement("strong");
+        title.textContent = q.question || "(문제 내용 없음)";
+
+        const answerText = document.createElement("p");
         answerText.textContent =
-            "정답: " + (q.a ? "O" : "X");
+            "정답: " + (q.answer ? "O" : "X");
 
-        let editButton = document.createElement("button");
-        editButton.textContent = "수정";
-        editButton.className = "secondary-btn";
-        editButton.onclick = () => editQuestion(i);
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "수정";
+        edit.onclick = () => editQuestion(q.id);
 
-        let deleteButton = document.createElement("button");
-        deleteButton.textContent = "삭제";
-        deleteButton.style.background = "#f7dddd";
-        deleteButton.onclick = () => deleteQuestion(i);
+        const remove = document.createElement("button");
+        remove.style.background = "#f8dddd";
+        remove.textContent = "삭제";
+        remove.onclick = () => deleteQuestion(q.id);
 
-        item.appendChild(title);
-        item.appendChild(answerText);
-        item.appendChild(editButton);
-        item.appendChild(deleteButton);
+        const buttons = document.createElement("div");
+        buttons.className = "small-buttons";
+        buttons.append(edit, remove);
 
+        item.append(title, answerText, buttons);
         list.appendChild(item);
     });
 }
 
-// ============================
-// 비밀번호 변경
-// ============================
+// 문제 수정
+function editQuestion(id) {
+    const q = questions.find(item => item.id === id);
+    if (!q) return;
 
-function changePassword() {
-    let oldPass = document.getElementById("oldPassword").value;
-    let newPass = document.getElementById("newPassword").value;
+    editingId = id;
 
-    if (oldPass !== adminPassword) {
-        alert("현재 비밀번호가 틀렸습니다.");
-        return;
-    }
+    document.getElementById("newQuestion").value =
+        q.question || "";
 
-    if (!newPass) {
-        alert("새 비밀번호를 입력하세요.");
-        return;
-    }
+    document.getElementById("newAnswer").value =
+        String(q.answer);
 
-    adminPassword = newPass;
+    document.getElementById("newExplanation").value =
+        q.explanation || "";
 
-    localStorage.setItem(
-        "shw_admin_password",
-        adminPassword
-    );
-
-    document.getElementById("oldPassword").value = "";
-    document.getElementById("newPassword").value = "";
-
-    alert("비밀번호가 변경되었습니다.");
+    document.getElementById("newQuestion").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
-function logoutAdmin() {
-    document.getElementById("adminPanel")
-        .classList.add("hidden");
+// 문제 삭제
+async function deleteQuestion(id) {
+    if (!isAdmin) return;
 
-    alert("관리자 로그아웃 완료");
+    if (!confirm("이 문제를 삭제할까요?")) return;
+
+    try {
+        await db.collection("questions").doc(id).delete();
+        alert("삭제되었습니다.");
+    } catch (error) {
+        alert("삭제 실패: " + error.message);
+    }
 }
-
-// ============================
-// 처음 실행
-// ============================
-
-updateStats();
-
 </script>
 
 </body>
 </html>
+```
