@@ -305,7 +305,7 @@ const firebaseConfig = {
 };
 
 // 관리자 이메일
-const ADMIN_EMAIL = "jeongyul0608@gmail.com";
+const ADMIN_UID = "51Q7481hHGQYkn3HroVFa5z2nTf1";
 
 firebase.initializeApp(firebaseConfig);
 
@@ -372,8 +372,8 @@ auth.onAuthStateChanged(async user => {
     }
 
     currentUser = user;
-    isAdmin = !user.isAnonymous &&
-              user.email === ADMIN_EMAIL;
+isAdmin = !user.isAnonymous &&
+          user.uid === ADMIN_UID;
 
     document.getElementById("adminArea")
         .classList.toggle("hidden", !isAdmin);
@@ -501,10 +501,6 @@ async function adminLogin() {
         return;
     }
 
-    if (email !== ADMIN_EMAIL) {
-        alert("관리자 이메일이 아닙니다.");
-        return;
-    }
 
     try {
         await auth.signInWithEmailAndPassword(email, password);
